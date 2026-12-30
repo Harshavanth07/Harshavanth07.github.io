@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harshavanth S — AI & Software Development</title>
+  <meta name="description" content="Harshavanth S is a B.E. CSE student at SREC (2028) building in AI and software development, data analytics and entrepreneurship, with supply chain analytics as a growing focus.">
+  <meta name="theme-color" content="#050807">
+  <meta property="og:title" content="Harshavanth S — AI & Software Development">
+  <meta property="og:description" content="AI & Software Development | Data Analytics • Entrepreneurship • Supply Chain Analytics">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/profile.jpg">
+  <link rel="icon" href="assets/profile.jpg">
+  <style>
+    :root{
+      --bg:#050807; --panel:#0b100e; --panel2:#101713; --text:#f4f7f5; --muted:#a9b6ae;
+      --mint:#49f2b6; --mint2:#16c98d; --line:rgba(255,255,255,.1); --radius:26px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(900px 520px at 85% -10%,rgba(73,242,182,.18),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(22,201,141,.1),transparent 60%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+    a{color:inherit;text-decoration:none} img{max-width:100%;display:block}
+    .wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);background:rgba(5,8,7,.72);border-bottom:1px solid var(--line)}
+    nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}
+    .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--mint)}
+    .links{display:flex;gap:26px;color:var(--muted);font-size:.95rem}
+    .links a:hover{color:var(--mint)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:999px;border:1px solid var(--line);font-weight:750;transition:.25s}
+    .btn.primary{background:var(--mint);color:#03130c;border-color:var(--mint)}
+    .btn:hover{transform:translateY(-2px);border-color:var(--mint)}
+    .hero{min-height:calc(100vh - 72px);display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:56px;padding:72px 0}
+    .eyebrow{color:var(--mint);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem}
+    h1{font-size:clamp(3.6rem,9vw,7.8rem);line-height:.9;letter-spacing:-.065em;margin:18px 0 22px;text-transform:uppercase}
+    h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--mint)}
+    .lead{font-size:clamp(1.08rem,2vw,1.32rem);color:#d6dfd9;max-width:700px}
+    .pills{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+    .pill{padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);color:#dce7df;font-size:.9rem}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .portrait{position:relative}
+    .portrait:before{content:"";position:absolute;inset:8% -4% -4% 8%;border:1px solid rgba(73,242,182,.55);border-radius:34px;transform:rotate(3deg)}
+    .portrait img{position:relative;border-radius:34px;aspect-ratio:4/5;object-fit:cover;box-shadow:0 30px 90px rgba(0,0,0,.55)}
+    .status{position:absolute;left:-24px;bottom:28px;background:rgba(11,16,14,.92);border:1px solid var(--line);border-radius:18px;padding:14px 16px;backdrop-filter:blur(12px)}
+    .status b{color:var(--mint)}
+    section{padding:92px 0;border-top:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+    h2{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1;letter-spacing:-.045em;margin:10px 0}
+    .section-head p{color:var(--muted);max-width:520px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.3s}
+    .card:hover{transform:translateY(-5px);border-color:rgba(73,242,182,.55)}
+    .num{color:var(--mint);font-weight:900;letter-spacing:.14em}
+    .card h3{font-size:1.45rem;margin:14px 0 8px}
+    .card p,.muted{color:var(--muted)}
+    .proof{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .proof-card{overflow:hidden;padding:0}
+    .proof-card img{width:100%;height:420px;object-fit:cover;object-position:top}
+    .proof-body{padding:28px}
+    .tag{display:inline-block;color:var(--mint);border:1px solid rgba(73,242,182,.4);border-radius:999px;padding:5px 10px;font-size:.8rem;font-weight:800}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .project{min-height:240px;display:flex;flex-direction:column;justify-content:space-between}
+    .project a{color:var(--mint);font-weight:800}
+    .skills{display:flex;flex-wrap:wrap;gap:12px}
+    .skill{font-size:1.05rem;padding:13px 17px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+    .roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .stage{padding:24px;border-radius:22px;border:1px solid var(--line);background:var(--panel)}
+    .stage.active{border-color:var(--mint);background:linear-gradient(160deg,rgba(73,242,182,.14),var(--panel))}
+    .bar{height:7px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden;margin:18px 0}
+    .bar i{display:block;height:100%;background:var(--mint);border-radius:99px}
+    .contact{text-align:center;padding:110px 0}
+    .contact h2{font-size:clamp(3rem,8vw,6.5rem)}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){
+      .links{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.grid,.proof,.projects,.roadmap{grid-template-columns:1fr}
+      .section-head{display:block}.status{left:14px}.proof-card img{height:360px}
+    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top"><img src="assets/profile.jpg" alt="Harshavanth S">Harshavanth S</a>
+      <div class="links">
+        <a href="#focus">Focus</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#roadmap">SCM Roadmap</a>
+      </div>
+      <a class="btn primary" href="https://www.linkedin.com/in/harshavanth/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="reveal">
+        <div class="eyebrow">AI & Software Development</div>
+        <h1>Harshavanth <span>S</span></h1>
+        <p class="lead">B.E. Computer Science Engineering student at Sri Ramakrishna Engineering College, Coimbatore — Class of 2028. I build with AI and software, explore data and entrepreneurship, and am growing supply chain analytics into a stronger specialisation.</p>
+        <div class="pills">
+          <span class="pill">Python</span><span class="pill">Machine Learning</span><span class="pill">Data Analytics</span>
+          <span class="pill">Entrepreneurship</span><span class="pill">Supply Chain Analytics</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" href="assets/harshavanth-s-resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a class="btn" href="https://github.com/Harshavanth07" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="portrait reveal">
+        <img src="assets/profile.jpg" alt="Professional portrait of Harshavanth S">
+        <div class="status"><b>Open to internships</b><br><span class="muted">AI • Software • Data • Supply Chain Tech</span></div>
+      </div>
+    </div>
+
+    <section id="focus">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Current focus</div><h2>Building proof,<br>not just profiles.</h2></div>
+          <p>AI and software lead today. Data and entrepreneurship strengthen the builder mindset, while supply chain analytics grows through projects and certifications.</p>
+        </div>
+        <div class="grid">
+          <article class="card reveal"><div class="num">01</div><h3>AI & Software</h3><p>Python, Java, machine learning, OpenCV and modern web technologies — applied through practical projects.</p></article>
+          <article class="card reveal"><div class="num">02</div><h3>Data & Entrepreneurship</h3><p>SQL, Excel and Power BI for decisions, with a long-term goal of building businesses that solve real operational problems.</p></article>
+          <article class="card reveal"><div class="num">03</div><h3>Supply Chain Analytics</h3><p>A growing secondary focus today: inventory, demand, supplier performance and smarter operational decisions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Experience & certificates</div><h2>Learning by doing.</h2></div>
+          <p>Real training, practical simulations and foundations — presented honestly, without inflated claims.</p>
+        </div>
+        <div class="proof">
+          <article class="card proof-card reveal">
+            <img src="assets/scopeyard.jpg" alt="Scopeyard internship completion visual">
+            <div class="proof-body">
+              <span class="tag">Internship • June 2026</span>
+              <h3>Scopeyard Solutions</h3>
+              <p>Completed a 10-day internship training program in Coimbatore from 9–19 June 2026, focused on learning, project work and professional development.</p>
+            </div>
+          </article>
+          <article class="card proof-card reveal">
+            <img src="assets/certificates.jpg" alt="Certificates visual for Commonwealth Bank and Fabevy">
+            <div class="proof-body">
+              <span class="tag">Certificates</span>
+              <h3>Commonwealth Bank + Fabevy</h3>
+              <p>Commonwealth Bank Tech Explorer Job Simulation on Forage, covering software engineering, technology analysis, cybersecurity IAM and data science. Earlier foundation: Fabevy Bridge Course in HTML & CSS.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">Selected work</div><h2>Projects in motion.</h2></div>
+          <p>Project APEX is intentionally marked in progress. Results will be published when the analysis is complete.</p>
+        </div>
+        <div class="projects">
+          <article class="card project reveal"><div><span class="tag">In progress</span><h3>Project APEX</h3><p>Intelligent Inventory Analytics System exploring stockouts, excess stock, supplier performance and reorder planning with Excel, SQL, Python and Power BI.</p></div><a href="https://github.com/Harshavanth07/project-apex-inventory-analytics" target="_blank" rel="noopener">View on GitHub →</a></article>
+          <article class="card project reveal"><div><span class="tag">AI / Computer Vision</span><h3>Human Detection & Face Recognition</h3><p>AI-based human detection and consent-based face recognition built with Python, OpenCV and YOLO.</p></div></article>
+          <article class="card project reveal"><div><span class="tag">Data Visualisation</span><h3>Power BI Dashboard</h3><p>Interactive dashboard work focused on turning raw data into clear, decision-ready insights.</p></div></article>
+          <article class="card project reveal"><div><span class="tag">Fintech Prototype</span><h3>Digital Banking System</h3><p>A digital banking prototype exploring fintech workflows with security-focused design.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">Toolbox</div><h2>Skills</h2></div></div>
+        <div class="skills reveal">
+          <span class="skill">Python</span><span class="skill">Java</span><span class="skill">Machine Learning</span>
+          <span class="skill">Data Analysis</span><span class="skill">SQL</span><span class="skill">Excel</span>
+          <span class="skill">Power BI</span><span class="skill">OpenCV</span><span class="skill">HTML & CSS</span>
+          <span class="skill">Supply Chain Analytics</span><span class="skill">Inventory Management</span><span class="skill">Demand Forecasting</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="eyebrow">SCM roadmap</div><h2>Supply chain rises<br>with proof.</h2></div>
+          <p>I do not claim SCM expert or certified status yet. As certifications, projects and experience grow, supply chain becomes progressively more primary.</p>
+        </div>
+        <div class="roadmap">
+          <article class="stage active reveal"><div class="num">STAGE 1 • NOW</div><div class="bar"><i style="width:25%"></i></div><h3>Supporting focus</h3><p class="muted">AI & Software leads; SCM analytics is secondary.</p></article>
+          <article class="stage reveal"><div class="num">STAGE 2</div><div class="bar"><i style="width:50%"></i></div><h3>Rising</h3><p class="muted">After foundation SCM certificates, SCM becomes more visible everywhere.</p></article>
+          <article class="stage reveal"><div class="num">STAGE 3</div><div class="bar"><i style="width:75%"></i></div><h3>Co-primary</h3><p class="muted">After deeper specialisation and Project APEX evidence, SCM shares the lead.</p></article>
+          <article class="stage reveal"><div class="num">STAGE 4</div><div class="bar"><i style="width:100%"></i></div><h3>Primary</h3><p class="muted">After advanced certification and applied proof, SCM leads with AI as the differentiator.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="wrap reveal">
+        <div class="eyebrow">Coimbatore • Hybrid • Remote</div>
+        <h2>Let’s build<br>something useful.</h2>
+        <p class="muted">Open to internship opportunities in AI, software, data and supply chain technology.</p>
+        <div class="actions" style="justify-content:center">
+          <a class="btn primary" href="https://www.linkedin.com/in/harshavanth/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <a class="btn" href="https://github.com/Harshavanth07" target="_blank" rel="noopener">Explore GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Harshavanth S</span>
+    <span>AI & Software • Data • Entrepreneurship • Supply Chain Analytics</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, {threshold: .12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
