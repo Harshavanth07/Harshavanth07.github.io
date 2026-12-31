@@ -221,15 +221,18 @@
       .stat{flex:1 1 30%;min-width:100px}
       .contact .panel{padding:48px 20px;border-radius:32px}
       body{padding-bottom:96px}
-      .dock{display:flex;position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:55;
-        justify-content:space-around;padding:9px;border-radius:999px;
+      .dock{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;gap:4px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;
+        padding:8px;border-radius:999px;box-sizing:border-box;
         background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
         -webkit-backdrop-filter:blur(26px) saturate(185%);backdrop-filter:blur(26px) saturate(185%);
         border:1px solid rgba(255,255,255,.2);
         box-shadow:0 24px 56px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.38)}
-      .dock a{flex:1;text-align:center;padding:11px 4px;border-radius:999px;font-size:.86rem;font-weight:700;color:#dcebe2;
-        transition:background .3s,transform .3s var(--spring)}
-      .dock a:active{background:rgba(73,242,182,.22);transform:scale(.94)}
+      .dock a{display:flex;align-items:center;justify-content:center;min-width:0;height:44px;padding:0 2px;border-radius:999px;
+        font-size:.82rem;font-weight:700;color:#dcebe2;text-decoration:none;white-space:nowrap;line-height:1;
+        -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+        transition:background .3s,color .3s,transform .3s var(--spring)}
+      .dock a.active{background:rgba(73,242,182,.24);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+      .dock a:active{background:rgba(73,242,182,.3);transform:scale(.94)}
       .orb.a{width:380px;height:380px}.orb.b{width:420px;height:420px}
       .marquee-track{animation-duration:22s}
     }
@@ -259,7 +262,7 @@
     <nav aria-label="Main navigation">
       <a class="brand" href="#top"><img src="assets/profile.jpg" alt="Harshavanth S">Harshavanth S</a>
       <div class="links">
-        <a href="#focus">Focus</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#roadmap">SCM Roadmap</a>
+        <a href="#focus">Focus</a><a href="#experience">Proof</a><a href="#projects">Projects</a><a href="#roadmap">SCM Roadmap</a>
       </div>
       <a class="btn primary magnetic" href="https://www.linkedin.com/in/harshavanth/" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
@@ -402,7 +405,7 @@
   </footer>
 
   <nav class="dock" aria-label="Quick navigation">
-    <a href="#focus">Focus</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#roadmap">Roadmap</a>
+    <a href="#focus">Focus</a><a href="#experience">Proof</a><a href="#projects">Projects</a><a href="#roadmap">Roadmap</a>
   </nav>
 
   <script>
@@ -414,6 +417,34 @@
       /* duplicate marquee content for a seamless loop */
       var track = document.getElementById("marqueeTrack");
       if (track) track.innerHTML += track.innerHTML;
+
+      /* mobile dock: reliable tap scroll + active section highlight */
+      var dockLinks = document.querySelectorAll(".dock a");
+      dockLinks.forEach(function(link){
+        link.addEventListener("click", function(e){
+          var target = document.querySelector(link.getAttribute("href"));
+          if (!target) return;
+          e.preventDefault();
+          dockLinks.forEach(function(l){ l.classList.remove("active"); });
+          link.classList.add("active");
+          target.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+          history.replaceState(null, "", link.getAttribute("href"));
+        });
+      });
+      if ("IntersectionObserver" in window && dockLinks.length) {
+        var dockObs = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if (en.isIntersecting) {
+              dockLinks.forEach(function(l){
+                l.classList.toggle("active", l.getAttribute("href") === "#" + en.target.id);
+              });
+            }
+          });
+        }, {rootMargin: "-40% 0px -55% 0px"});
+        ["focus","experience","projects","roadmap"].forEach(function(id){
+          var s = document.getElementById(id); if (s) dockObs.observe(s);
+        });
+      }
 
       /* stagger delays inside groups */
       document.querySelectorAll(".stagger").forEach(function(group){
